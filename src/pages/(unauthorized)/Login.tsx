@@ -12,6 +12,7 @@ const Login = () => {
     password: ""
   });
   const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [error, setError] = useState<string>("");
 
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,7 +26,7 @@ const Login = () => {
       </h1>
 
       <form
-        className="w-full max-w-sm mt-8 bg-surface p-6 rounded-lg border border-border shadow-sm flex flex-col gap-4"
+        className="w-full max-w-sm mt-8 bg-surface p-6 rounded-lg border border-border shadow-sm flex flex-col gap-1"
         onSubmit={handleLogin}
       >
         <div className="flex flex-col gap-1.5">
@@ -43,7 +44,7 @@ const Login = () => {
           />
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5 mt-2">
           <label className="text-sm font-medium text-text-secondary">
             Password :
           </label>
@@ -72,9 +73,11 @@ const Login = () => {
 
         </div>
 
+        <span className="text-right font-medium text-error text-xs italic">{error}</span>
+
         <button
           type="submit"
-          className="w-full mt-2 py-2 px-4 bg-primary text-surface text-sm font-medium rounded-md hover:opacity-90 cursor-pointer"
+          className="w-full mt-4 py-2 px-4 bg-primary text-surface text-sm font-medium rounded-md hover:opacity-90 cursor-pointer"
         >
           Login
         </button>
