@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LuEye, LuEyeOff } from "react-icons/lu";
 
 interface iLoginData {
   email: string
@@ -10,7 +11,8 @@ const Login = () => {
     email: "",
     password: ""
   });
-  
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log("login data :", loginFormData);
@@ -37,7 +39,7 @@ const Login = () => {
               email: e.target.value
             })}
             placeholder="Enter your email"
-            className="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400"
+            className="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-border"
           />
         </div>
 
@@ -45,16 +47,29 @@ const Login = () => {
           <label className="text-sm font-medium text-text-secondary">
             Password :
           </label>
-          <input
-            type="password"
-            value={loginFormData.password}
-            onChange={(e) => setLoginFormData({
-              ...loginFormData,
-              password: e.target.value
-            })}
-            placeholder="Enter your password"
-            className="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400"
-          />
+          <div className="w-full px-3 py-2  flex items-center text-sm border border-border rounded-md focus-within:outline-none focus-within:ring-1 focus-within:ring-border">
+            <input
+              type={showPassword ? "text" : "password"}
+              value={loginFormData.password}
+              onChange={(e) => setLoginFormData({
+                ...loginFormData,
+                password: e.target.value
+              })}
+              placeholder="Enter your password"
+              className="flex-1 focus:outline-none"
+            />
+            {showPassword ?
+              <LuEyeOff
+                className="text-xl text-text-secondary w-5 h-5 cursor-pointer"
+                onClick={() => setShowPassword((prev) => !prev)}
+              /> :
+              <LuEye
+                className="text-xl text-text-secondary w-5 h-5 cursor-pointer"
+                onClick={() => setShowPassword((prev) => !prev)}
+              />
+            }
+          </div>
+
         </div>
 
         <button
