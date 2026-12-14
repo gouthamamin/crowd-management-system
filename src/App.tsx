@@ -1,8 +1,13 @@
+import { Route, Routes } from "react-router-dom";
+import Login from "./pages/(unauthorized)/Login";
+import Dashboard from "./pages/(authorized)/Dashboard";
+
 const App = () => {
   return (
-  <div className="w-full min-h-screen flex justify-center bg-background">
-    <h1 className="text-2xl">Crowd Management System</h1>
-  </div>
+    <Routes>
+      <Route path="/login" element={<Login />}></Route>
+      <Route path="/dashboard" element={<Dashboard />}></Route>
+    </Routes>
   );
 };
 
