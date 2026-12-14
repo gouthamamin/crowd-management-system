@@ -1,21 +1,11 @@
 import { GiHamburgerMenu } from "react-icons/gi";
-import { type iDashboardTabs } from "../pages/(authorized)/Dashboard";
 import { IoHome, IoPeople } from "react-icons/io5";
-
-export enum DashboardTabs {
-  OVERVIEW = "overview",
-  CROWD_ENTRIES = "crowd_entries"
-};
+import { DashboardTabs, type iDashboardTabs, type iSidebarProps } from "../types";
 
 const tabs: iDashboardTabs[] = [
   { id: DashboardTabs.OVERVIEW, label: "Overview", icon: IoHome },
   { id: DashboardTabs.CROWD_ENTRIES, label: "Crowd Entries", icon: IoPeople },
 ];
-
-interface iSidebarProps {
-  activeTab: DashboardTabs;
-  setActiveTab: (tabId: DashboardTabs) => void;
-};
 
 const Sidebar = (props: iSidebarProps) => {
   const { activeTab, setActiveTab } = props;

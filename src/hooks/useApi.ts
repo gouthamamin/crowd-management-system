@@ -1,11 +1,5 @@
 import { useState } from "react";
-
-interface iRequestOptions {
-  url: string;
-  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-  body?: unknown;
-  headers?: Record<string, string>;
-};
+import type { iRequestOptions } from "../types";
 
 export const useApi = <T,>() => {
   const [response, setResponse] = useState<T | null>(null);

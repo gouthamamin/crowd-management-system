@@ -1,12 +1,6 @@
 import { useState, type ReactNode } from "react";
-import type { IconType } from "react-icons";
-import Sidebar, { DashboardTabs } from "../../components/Sidebar";
-
-export interface iDashboardTabs {
-  id: DashboardTabs;
-  label: string;
-  icon: IconType;
-};
+import Sidebar from "../../components/Sidebar";
+import { DashboardTabs } from "../../types";
 
 const tabContent: Record<DashboardTabs, ReactNode> = {
   [DashboardTabs.OVERVIEW]: <h1>Overview</h1>,
