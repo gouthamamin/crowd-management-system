@@ -29,5 +29,5 @@ export interface iDashboardTabs {
 
 export interface iSidebarProps {
   activeTab: DashboardTabs;
-  setActiveTab: (tabId: DashboardTabs) => void;
+  handleSetActivetab: (tabId: DashboardTabs) => void;
 }

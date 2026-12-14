@@ -10,10 +10,14 @@ const tabContent: Record<DashboardTabs, ReactNode> = {
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState<DashboardTabs>(DashboardTabs.OVERVIEW);
 
+  const handleSetActivetab = (tabId: DashboardTabs)=>{
+    setActiveTab(tabId);
+  };
+
   return (
     <div className="w-full h-screen flex">
       {/* sidebar */}
-      <Sidebar activeTab={activeTab} setActiveTab={() => setActiveTab} />
+      <Sidebar activeTab={activeTab} handleSetActivetab={handleSetActivetab} />
 
       {/* content */}
       <div className="w-[85%] p-6">
