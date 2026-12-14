@@ -27,8 +27,6 @@ const LoginForm = () => {
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("login data :", loginFormData);
-
     const data = await apiRequest({
       url: import.meta.env.VITE_API_BASE_URL + API_ENDPOINTS.LOGIN,
       method: "POST",
@@ -53,12 +51,14 @@ const LoginForm = () => {
         </label>
         <input
           type="email"
+          value={loginFormData.email}
           onChange={(e) => setLoginFormData({
             ...loginFormData,
             email: e.target.value
           })}
           placeholder="Enter your email"
           className="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-border"
+          required
         />
       </div>
 
@@ -76,6 +76,7 @@ const LoginForm = () => {
             })}
             placeholder="Enter your password"
             className="flex-1 focus:outline-none"
+            required
           />
           {showPassword ?
             <LuEyeOff
@@ -95,7 +96,8 @@ const LoginForm = () => {
 
       <button
         type="submit"
-        className="w-full mt-4 py-2 px-4 bg-primary text-surface text-sm font-medium rounded-md hover:opacity-90 cursor-pointer"
+        className="w-full mt-4 py-2 px-4 bg-primary text-surface text-sm font-medium rounded-md hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        disabled={isLoading}
       >
         {isLoading ? "Please wait.." : "Login"}
       </button>
