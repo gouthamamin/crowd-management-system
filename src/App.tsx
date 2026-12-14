@@ -1,7 +1,7 @@
 const App = () => {
   return (
-  <div>
-    <h1>Crowd Management System</h1>
+  <div className="w-full min-h-screen flex justify-center">
+    <h1 className="text-2xl">Crowd Management System</h1>
   </div>
   );
 };
