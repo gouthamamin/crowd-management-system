@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { IoLocationOutline } from "react-icons/io5";
 import Sidebar from "../../components/Sidebar";
 import { DashboardTabs, type iSite } from "../../types";
@@ -8,9 +8,9 @@ import { useApi } from "../../hooks/useApi";
 import { useAuth } from "../../hooks/useAuth";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 
-const tabContent: Record<DashboardTabs, ReactNode> = {
-  [DashboardTabs.OVERVIEW]: <Overview />,
-  [DashboardTabs.CROWD_ENTRIES]: <CrowdEntries />,
+const tabComponents: Record<DashboardTabs, ComponentType<{ siteId: string }>> = {
+  [DashboardTabs.OVERVIEW]: Overview,
+  [DashboardTabs.CROWD_ENTRIES]: CrowdEntries,
 };
 
 const Dashboard = () => {
@@ -37,6 +37,8 @@ const Dashboard = () => {
     fetchSites();
   }, []);
 
+  const ActiveTab = tabComponents[activeTab];
+
   return (
     <div className="w-full h-screen flex">
       {/* sidebar */}
@@ -62,7 +64,7 @@ const Dashboard = () => {
             </select>
           </div>
         </div>
-        {tabContent[activeTab]}
+        <ActiveTab siteId={selectedSiteId} />
       </div>
     </div>
   );
