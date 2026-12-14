@@ -16,6 +16,11 @@ export interface iLoginResponse {
   token: string;
 }
 
+export interface iSite {
+  siteId: string;
+  name: string;
+}
+
 export enum DashboardTabs {
   OVERVIEW = "overview",
   CROWD_ENTRIES = "crowd_entries",
