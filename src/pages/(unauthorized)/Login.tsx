@@ -2,14 +2,22 @@ import { useState } from "react";
 import { LuEye, LuEyeOff } from "react-icons/lu";
 import { useApi } from "../../hooks/useApi";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
+import { useAuth } from "../../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 interface iLoginData {
   email: string
   password: string
 };
 
+interface iLoginResponse {
+  token: string
+};
+
 const Login = () => {
-  const { apiRequest, response, error, isLoading } = useApi();
+  const { apiRequest, error, isLoading } = useApi<iLoginResponse>();
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   const [loginFormData, setLoginFormData] = useState<iLoginData>({
     email: "",
@@ -27,6 +35,11 @@ const Login = () => {
       body: loginFormData
     });
     console.log(data)
+
+    if (data) {
+      login(data.token);
+      navigate("/dashboard")
+    }
   };
 
   return (
