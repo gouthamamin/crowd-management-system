@@ -1,3 +1,4 @@
 export const API_ENDPOINTS = {
-  LOGIN : "/auth/login"
+  LOGIN: "/auth/login",
+  SITES: "/sites",
 };
