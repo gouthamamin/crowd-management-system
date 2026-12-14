@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+:root {
+
+  /* background */
+  --background: #f7f8fa;
+  --surface: #ffffff;
+
+  /* text */
+  --text: #1a202c;
+  --text-secondary: #5a6577;
+}
+
+@theme inline {
+  /* background */
+  --color-background: var(--background);
+  --color-surface : var(--surface);
+  
+    /* text */
+    --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+}
