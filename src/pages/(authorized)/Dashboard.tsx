@@ -20,7 +20,10 @@ const Dashboard = () => {
       <Sidebar activeTab={activeTab} handleSetActivetab={handleSetActivetab} />
 
       {/* content */}
-      <div className="w-[85%] p-6">
+      <div className="w-[85%] bg-background">
+        <div className="bg-surface p-4">
+          <h1 className="font-medium tracking-wide">Crowd Solutions</h1>
+        </div>
         {tabContent[activeTab]}
       </div>
     </div>
