@@ -1,16 +1,18 @@
 import { useState, type ReactNode } from "react";
 import Sidebar from "../../components/Sidebar";
 import { DashboardTabs } from "../../types";
+import Overview from "../../components/overview/Overview";
+import CrowdEntries from "../../components/crowdEntries/CrowdEntries";
 
 const tabContent: Record<DashboardTabs, ReactNode> = {
-  [DashboardTabs.OVERVIEW]: <h1>Overview</h1>,
-  [DashboardTabs.CROWD_ENTRIES]: <h1>Crowd Entries</h1>,
+  [DashboardTabs.OVERVIEW]: <Overview />,
+  [DashboardTabs.CROWD_ENTRIES]: <CrowdEntries />,
 };
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState<DashboardTabs>(DashboardTabs.OVERVIEW);
 
-  const handleSetActivetab = (tabId: DashboardTabs)=>{
+  const handleSetActivetab = (tabId: DashboardTabs) => {
     setActiveTab(tabId);
   };
 
