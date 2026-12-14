@@ -9,6 +9,12 @@
   /* text */
   --text: #1a202c;
   --text-secondary: #5a6577;
+
+  /* brand */
+  --primary: #114f4f;
+
+  /* ui */
+  --border: #d1d5db;
 }
 
 @theme inline {
@@ -17,6 +23,12 @@
   --color-surface : var(--surface);
   
     /* text */
-    --color-text: var(--text);
+  --color-text: var(--text);
   --color-text-secondary: var(--text-secondary);
+
+  /* brand */
+  --color-primary: var(--primary);
+
+  /* ui */
+  --color-border: var(--border);
 }
