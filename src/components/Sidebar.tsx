@@ -1,6 +1,8 @@
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoHome, IoPeople } from "react-icons/io5";
 import { DashboardTabs, type iDashboardTabs, type iSidebarProps } from "../types";
+import { FaPowerOff } from "react-icons/fa6";
+import { useAuth } from "../hooks/useAuth";
 
 const tabs: iDashboardTabs[] = [
   { id: DashboardTabs.OVERVIEW, label: "Overview", icon: IoHome },
@@ -9,6 +11,8 @@ const tabs: iDashboardTabs[] = [
 
 const Sidebar = (props: iSidebarProps) => {
   const { activeTab, handleSetActivetab } = props;
+  const { logout } = useAuth();
+
   return (
     <div className="w-[15%] h-full bg-primary text-white flex flex-col px-2 py-4">
 
@@ -17,7 +21,7 @@ const Sidebar = (props: iSidebarProps) => {
         <GiHamburgerMenu className="cursor-pointer" />
       </div>
 
-      <nav className="flex flex-col gap-2 mt-8">
+      <nav className="h-full flex flex-col gap-2 mt-8">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -34,6 +38,15 @@ const Sidebar = (props: iSidebarProps) => {
           );
         })}
       </nav>
+
+      <button
+        type="button"
+        onClick={logout}
+        className="flex items-center justify-center md:justify-start gap-2.5 text-left px-3 py-2 rounded-md text-sm cursor-pointer hover:bg-white/10"
+      >
+        <FaPowerOff className="shrink-0 w-4 h-4" />
+        <span className="hidden md:block">Logout</span>
+      </button>
 
     </div>
   );
