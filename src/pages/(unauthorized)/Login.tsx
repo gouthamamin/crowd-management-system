@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { LuEye, LuEyeOff } from "react-icons/lu";
+import { useApi } from "../../hooks/useApi";
+import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 
 interface iLoginData {
   email: string
@@ -7,16 +9,24 @@ interface iLoginData {
 };
 
 const Login = () => {
+  const { apiRequest, response, error, isLoading } = useApi();
+
   const [loginFormData, setLoginFormData] = useState<iLoginData>({
     email: "",
     password: ""
   });
   const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [error, setError] = useState<string>("");
 
-  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log("login data :", loginFormData);
+
+    const data = await apiRequest({
+      url: import.meta.env.VITE_API_BASE_URL + API_ENDPOINTS.LOGIN,
+      method: "POST",
+      body: loginFormData
+    });
+    console.log(data)
   };
 
   return (
@@ -79,7 +89,7 @@ const Login = () => {
           type="submit"
           className="w-full mt-4 py-2 px-4 bg-primary text-surface text-sm font-medium rounded-md hover:opacity-90 cursor-pointer"
         >
-          Login
+          {isLoading ? "Please wait.." : "Login"}
         </button>
       </form>
     </div>
