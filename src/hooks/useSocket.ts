@@ -7,6 +7,7 @@ export const useSocket = () => {
   const { accessToken } = useAuth();
   const socketRef = useRef<Socket | null>(null);
   const [alerts, setAlerts] = useState<AlertEventPayload[]>([]);
+  const [liveOccupancy, setLiveOccupancy] = useState<LiveOccupancyPayload | null>(null);
 
   useEffect(() => {
     if (!accessToken) return;
@@ -40,6 +41,7 @@ export const useSocket = () => {
 
     socket.on("live_occupancy", (data: LiveOccupancyPayload) => {
       console.log("socket: live_occupancy:", data);
+      setLiveOccupancy(data);
     });
 
     return () => {
@@ -48,5 +50,5 @@ export const useSocket = () => {
     };
   }, [accessToken]);
 
-  return { alerts };
+  return { alerts, liveOccupancy };
 };
