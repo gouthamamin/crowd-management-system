@@ -116,6 +116,12 @@ export interface iEntryExitResponse {
   records: iEntryExitRecord[];
 }
 
+export interface iDashboardHeaderProps {
+  sites: iSite[];
+  selectedSiteId: string;
+  onSiteChange: (siteId: string) => void;
+}
+
 export interface iOccupancyChartProps {
   buckets: iOccupancyBucket[];
   isLoading?: boolean;
