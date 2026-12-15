@@ -40,7 +40,7 @@ const Overview = (props: iOverviewProps) => {
       setIsLoading(true);
       const baseUrl = import.meta.env.VITE_API_BASE_URL;
       const headers: Record<string, string> = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
-      const body = { siteId, ...getTodayRangeUtc(1) };
+      const body = { siteId, ...getTodayRangeUtc(2) };
 
       const [occupancyRes, footfallRes, dwellRes, demographicsRes] = await Promise.all([
         apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", headers, body }),
