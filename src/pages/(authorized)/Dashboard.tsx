@@ -1,12 +1,14 @@
-import { useEffect, useState, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import Sidebar from "../../components/Sidebar";
 import DashboardHeader from "../../components/DashboardHeader";
 import { DashboardTabs, type iSite, type LiveOccupancyPayload } from "../../types";
-import Overview from "../../components/overview/Overview";
-import CrowdEntries from "../../components/crowdEntries/CrowdEntries";
 import { useApi } from "../../hooks/useApi";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import { useSocket } from "../../hooks/useSocket";
+import LoadingFallback from "../../components/LoadingFallback";
+
+const Overview = lazy(() => import("../../components/overview/Overview"));
+const CrowdEntries = lazy(() => import("../../components/crowdEntries/CrowdEntries"));
 
 const tabComponents: Record<DashboardTabs, ComponentType<{ siteId: string; liveOccupancy?: LiveOccupancyPayload | null }>> = {
   [DashboardTabs.OVERVIEW]: Overview,
@@ -54,7 +56,9 @@ const Dashboard = () => {
           alerts= {alerts}
         />
         <div className="flex-1 min-w-0 min-h-0 overflow-y-auto">
-          <ActiveTab siteId={selectedSiteId} liveOccupancy={liveOccupancy} />
+          <Suspense fallback={<LoadingFallback />}>
+            <ActiveTab siteId={selectedSiteId} liveOccupancy={liveOccupancy} />
+          </Suspense>
         </div>
       </div>
     </div>
