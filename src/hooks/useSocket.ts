@@ -35,12 +35,12 @@ export const useSocket = () => {
     });
 
     socket.on("alert", (data: AlertEventPayload) => {
-      console.log("socket: alert:", data);
+      // console.log("socket: alert:", data);
       setAlerts((prev) => [data, ...prev]);
     });
 
     socket.on("live_occupancy", (data: LiveOccupancyPayload) => {
-      console.log("socket: live_occupancy:", data);
+      // console.log("socket: live_occupancy:", data);
       setLiveOccupancy(data);
     });
 
