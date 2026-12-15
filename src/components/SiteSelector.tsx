@@ -1,4 +1,4 @@
-import { IoLocationOutline } from "react-icons/io5";
+import { IoLocationSharp } from "react-icons/io5";
 import type { iSiteSelectorProps } from "../types";
 
 const SiteSelector = (props: iSiteSelectorProps) => {
@@ -6,7 +6,7 @@ const SiteSelector = (props: iSiteSelectorProps) => {
 
   return (
     <div className="flex items-center gap-1.5 border border-border rounded-lg px-2 py-1 sm:px-3 sm:py-1.5 text-xs sm:text-sm min-w-0 max-w-full">
-      <IoLocationOutline className="w-4 h-4 shrink-0" />
+      <IoLocationSharp className="w-4 h-4 shrink-0" />
       <select
         value={selectedSiteId}
         onChange={(e) => onSiteChange(e.target.value)}
