@@ -122,6 +122,12 @@ export interface iDashboardHeaderProps {
   onSiteChange: (siteId: string) => void;
 }
 
+export interface iSiteSelectorProps {
+  sites: iSite[];
+  selectedSiteId: string;
+  onSiteChange: (siteId: string) => void;
+}
+
 export interface iOccupancyChartProps {
   buckets: iOccupancyBucket[];
   isLoading?: boolean;
