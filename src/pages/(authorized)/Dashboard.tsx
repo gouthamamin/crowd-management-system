@@ -5,7 +5,6 @@ import { DashboardTabs, type iSite, type LiveOccupancyPayload } from "../../type
 import Overview from "../../components/overview/Overview";
 import CrowdEntries from "../../components/crowdEntries/CrowdEntries";
 import { useApi } from "../../hooks/useApi";
-import { useAuth } from "../../hooks/useAuth";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import { useSocket } from "../../hooks/useSocket";
 
@@ -18,7 +17,6 @@ const Dashboard = () => {
   const [activeTab, setActiveTab] = useState<DashboardTabs>(DashboardTabs.OVERVIEW);
   const [selectedSiteId, setSelectedSiteId] = useState<string>("");
   const { apiRequest, response: sites } = useApi<iSite[]>();
-  const { accessToken } = useAuth();
 
   const handleSetActivetab = (tabId: DashboardTabs) => {
     setActiveTab(tabId);
@@ -28,7 +26,6 @@ const Dashboard = () => {
     const fetchSites = async () => {
       const data = await apiRequest({
         url: import.meta.env.VITE_API_BASE_URL + API_ENDPOINTS.SITES,
-        headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
       });
       if (data && data.length > 0) {
         setSelectedSiteId(data[0].siteId);

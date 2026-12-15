@@ -1,7 +1,9 @@
 import { useState } from "react";
 import type { iRequestOptions } from "../types";
+import { useAuth } from "./useAuth";
 
 export const useApi = <T,>() => {
+  const { accessToken } = useAuth();
   const [response, setResponse] = useState<T | null>(null);
   const [error, setError] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -19,10 +21,11 @@ export const useApi = <T,>() => {
         method,
         headers: {
           "Content-Type": "application/json",
+          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
           ...headers,
         },
         body: body ? JSON.stringify(body) : undefined,
-      }
+      };
       const response = await fetch(url, options);
       if (!response.ok) {
         throw new Error(`HTTP Error: ${response.status}`);

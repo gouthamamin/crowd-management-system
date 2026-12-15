@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { IoCalendarOutline } from "react-icons/io5";
-import { useAuth } from "../../hooks/useAuth";
 import { useApi } from "../../hooks/useApi";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import type { iCrowdEntriesProps, iEntryExitRecord, iEntryExitResponse } from "../../types";
@@ -10,7 +9,6 @@ import Pagination from "../Pagination";
 
 
 const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
-  const { accessToken } = useAuth();
   const { apiRequest } = useApi<iEntryExitResponse>();
   const [records, setRecords] = useState<iEntryExitRecord[]>([]);
   const [pageNumber, setPageNumber] = useState<number>(1);
@@ -26,12 +24,10 @@ const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
 
     const fetchEntries = async () => {
       setIsLoading(true);
-      const headers: Record<string, string> = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
 
       const data = await apiRequest({
         url: import.meta.env.VITE_API_BASE_URL + API_ENDPOINTS.ENTRY_EXIT,
         method: "POST",
-        headers,
         body: {
           siteId,
           ...getTodayRangeUtc(),

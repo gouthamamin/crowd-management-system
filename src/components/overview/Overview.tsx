@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../../hooks/useAuth";
 import { useApi } from "../../hooks/useApi";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import OverviewSummary from "./OverviewSummary";
@@ -14,7 +13,6 @@ const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 const Overview = (props: iOverviewProps) => {
   const { siteId, liveOccupancy } = props;
-  const { accessToken } = useAuth();
   const { apiRequest } = useApi();
 
   const [occupancy, setOccupancy] = useState<iOccupancyResponse | null>(null);
@@ -46,7 +44,6 @@ const Overview = (props: iOverviewProps) => {
     const loadSummary = async () => {
       setIsLoading(true);
       const baseUrl = import.meta.env.VITE_API_BASE_URL;
-      const headers: Record<string, string> = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
       const todayRange = getTodayRangeUtc();
       const body = { siteId, ...todayRange };
       const yesterdayBody = {
@@ -64,13 +61,13 @@ const Overview = (props: iOverviewProps) => {
         yFootfallRes,
         yDwellRes,
       ] = await Promise.all([
-        apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", headers, body }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", headers, body }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", headers, body }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.DEMOGRAPHICS, method: "POST", headers, body }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", headers, body: yesterdayBody }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", headers, body: yesterdayBody }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", headers, body: yesterdayBody }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", body }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", body }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", body }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.DEMOGRAPHICS, method: "POST", body }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", body: yesterdayBody }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", body: yesterdayBody }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", body: yesterdayBody }),
       ]);
 
       setOccupancy(occupancyRes as iOccupancyResponse | null);
