@@ -68,6 +68,19 @@ export interface iDwellResponse {
   dwellRecords: number;
 }
 
+export interface iDemographicsBucket {
+  utc: number;
+  local: string;
+  male: number;
+  female: number;
+}
+export interface iDemographicsResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  timezone: string;
+  buckets: iDemographicsBucket[];
+}
 export interface iOverviewSummaryProps {
   liveOccupancy: number | null;
   todayFootfall: number | null;
@@ -79,3 +92,4 @@ export interface iOccupancyChartProps {
   buckets: iOccupancyBucket[];
   isLoading?: boolean;
 }
+

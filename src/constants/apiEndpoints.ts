@@ -4,4 +4,5 @@ export const API_ENDPOINTS = {
   OCCUPANCY: "/analytics/occupancy",
   FOOTFALL: "/analytics/footfall",
   DWELL: "/analytics/dwell",
+  DEMOGRAPHICS: "/analytics/demographics",
 };

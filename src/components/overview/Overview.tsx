@@ -5,7 +5,7 @@ import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import OverviewSummary from "./OverviewSummary";
 import OccupancyChart from "./OccupancyChart";
 import { IoCalendarOutline } from "react-icons/io5";
-import type { iDwellResponse, iFootfallResponse, iOccupancyResponse } from "../../types";
+import type { iDemographicsResponse, iDwellResponse, iFootfallResponse, iOccupancyResponse } from "../../types";
 
 interface iOverviewProps {
   siteId: string;
@@ -29,6 +29,7 @@ const Overview = (props: iOverviewProps) => {
   const [occupancy, setOccupancy] = useState<iOccupancyResponse | null>(null);
   const [footfall, setFootfall] = useState<iFootfallResponse | null>(null);
   const [dwell, setDwell] = useState<iDwellResponse | null>(null);
+  const [demographics, setDemographics] = useState<iDemographicsResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
 
@@ -41,16 +42,18 @@ const Overview = (props: iOverviewProps) => {
       const headers: Record<string, string> = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
       const body = { siteId, ...getTodayRangeUtc(1) };
 
-      const [occupancyRes, footfallRes, dwellRes] = await Promise.all([
+      const [occupancyRes, footfallRes, dwellRes, demographicsRes] = await Promise.all([
         apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", headers, body }),
         apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", headers, body }),
         apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", headers, body }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.DEMOGRAPHICS, method: "POST", headers, body }),
       ]);
 
-      console.log({ occupancy, footfall, dwell });
+      console.log({ occupancyRes, footfallRes, dwellRes, demographicsRes });
       setOccupancy(occupancyRes as iOccupancyResponse | null);
       setFootfall(footfallRes as iFootfallResponse | null);
       setDwell(dwellRes as iDwellResponse | null);
+      setDemographics(demographicsRes as iDemographicsResponse | null);
       setIsLoading(false);
     };
 
