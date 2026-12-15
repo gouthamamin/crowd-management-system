@@ -86,6 +86,39 @@ const Overview = (props: iOverviewProps) => {
     loadSummary();
   }, [siteId]);
 
+  useEffect(() => {
+    if (!liveOccupancy || liveOccupancy.siteId !== siteId) return;
+
+    const time = new Date(liveOccupancy.ts).toLocaleTimeString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+
+    const newOccupancyBucket = {
+      utc: liveOccupancy.ts,
+      local: time,
+      avg: liveOccupancy.siteOccupancy,
+    };
+
+    const newDemographicsBucket = {
+      utc: liveOccupancy.ts,
+      local: time,
+      male: liveOccupancy.genderCount.male,
+      female: liveOccupancy.genderCount.female,
+    };
+
+    setOccupancy((prev) => {
+      if (!prev) return prev;
+      return { ...prev, buckets: [...prev.buckets, newOccupancyBucket] };
+    });
+
+    setDemographics((prev) => {
+      if (!prev) return prev;
+      return { ...prev, buckets: [...prev.buckets, newDemographicsBucket] };
+    });
+  }, [liveOccupancy, siteId]);
+
   const latestOccupancy = getLatestOccupancy(occupancy);
   const currentOccupancy = liveOccupancy && liveOccupancy.siteId === siteId ? liveOccupancy.siteOccupancy: latestOccupancy;
   const footfallCount = getFootfallCount(footfall);
