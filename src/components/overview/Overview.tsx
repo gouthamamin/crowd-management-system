@@ -4,6 +4,8 @@ import { useApi } from "../../hooks/useApi";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import OverviewSummary from "./OverviewSummary";
 import OccupancyChart from "./OccupancyChart";
+import DemographicsAnalysisChart from "./DemographicsAnalysisChart";
+import DemographicsDonutChart from "./DemographicsDonutChart";
 import { IoCalendarOutline } from "react-icons/io5";
 import type { iDemographicsResponse, iDwellResponse, iFootfallResponse, iOccupancyResponse } from "../../types";
 
@@ -88,6 +90,20 @@ const Overview = (props: iOverviewProps) => {
         buckets={occupancy?.buckets ?? []}
         isLoading={isLoading}
       />
+
+      <div>
+        <h3 className="text-sm sm:text-base font-medium text-text mb-3">Demographics</h3>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <DemographicsDonutChart
+            buckets={demographics?.buckets ?? []}
+            isLoading={isLoading}
+          />
+          <DemographicsAnalysisChart
+            buckets={demographics?.buckets ?? []}
+            isLoading={isLoading}
+          />
+        </div>
+      </div>
     </div>
   );
 };
