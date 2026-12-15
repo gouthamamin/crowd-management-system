@@ -5,8 +5,8 @@ import OverviewSummary from "./OverviewSummary";
 import OccupancyChart from "./OccupancyChart";
 import DemographicsAnalysisChart from "./DemographicsAnalysisChart";
 import DemographicsDonutChart from "./DemographicsDonutChart";
-import { IoCalendarOutline } from "react-icons/io5";
 import type { iDemographicsResponse, iDwellResponse, iFootfallResponse, iOccupancyResponse, iOverviewProps } from "../../types";
+import PageHeader from "../PageHeader";
 import { getTodayRangeUtc } from "../../utils/TimeUtils";
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -126,13 +126,7 @@ const Overview = (props: iOverviewProps) => {
 
   return (
     <div className="p-4 sm:p-6 flex flex-col gap-4 h-full overflow-y-auto">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg sm:text-xl font-semibold text-text">Overview</h2>
-        <div className="flex items-center gap-2 bg-surface border border-border rounded-lg px-3 py-1.5 text-xs sm:text-sm text-text">
-          <IoCalendarOutline className="w-4 h-4 shrink-0" />
-          <span>Today</span>
-        </div>
-      </div>
+      <PageHeader title="Overview" />
 
       <div>
         <h3 className="text-sm sm:text-base font-medium text-text mb-3">Occupancy</h3>

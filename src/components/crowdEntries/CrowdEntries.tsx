@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { IoCalendarOutline } from "react-icons/io5";
 import { useApi } from "../../hooks/useApi";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import type { iCrowdEntriesProps, iEntryExitRecord, iEntryExitResponse } from "../../types";
 import { getTodayRangeUtc } from "../../utils/TimeUtils";
 import CrowdEntriesTable from "./CrowdEntriesTable";
 import Pagination from "../Pagination";
+import PageHeader from "../PageHeader";
 
 
 const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
@@ -46,13 +46,7 @@ const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
 
   return (
     <div className="p-4 sm:p-6 flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg sm:text-xl font-semibold text-text">Crowd Entries</h2>
-        <div className="flex items-center gap-2 bg-surface border border-border rounded-lg px-3 py-1.5 text-xs sm:text-sm text-text">
-          <IoCalendarOutline className="w-4 h-4 shrink-0" />
-          <span>Today</span>
-        </div>
-      </div>
+      <PageHeader title="Crowd Entries" />
 
       <div className="bg-surface rounded-xl border border-border/60 overflow-hidden">
         <div className="overflow-x-auto">
