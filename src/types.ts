@@ -1,0 +1,111 @@
+import type { IconType } from "react-icons";
+
+export interface iRequestOptions {
+  url: string;
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  body?: unknown;
+  headers?: Record<string, string>;
+}
+
+export interface iLoginData {
+  email: string;
+  password: string;
+}
+
+export interface iLoginResponse {
+  token: string;
+}
+
+export interface iSite {
+  siteId: string;
+  name: string;
+}
+
+export enum DashboardTabs {
+  OVERVIEW = "overview",
+  CROWD_ENTRIES = "crowd_entries",
+}
+
+export interface iDashboardTabs {
+  id: DashboardTabs;
+  label: string;
+  icon: IconType;
+}
+
+export interface iSidebarProps {
+  activeTab: DashboardTabs;
+  handleSetActivetab: (tabId: DashboardTabs) => void;
+}
+
+export interface iOccupancyBucket {
+  utc: number;
+  local: string;
+  avg: number;
+}
+
+export interface iOccupancyResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  timezone: string;
+  buckets: iOccupancyBucket[];
+}
+
+export interface iFootfallResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  footfall?: number;
+  total?: number;
+  count?: number;
+}
+
+export interface iDwellResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  avgDwellMinutes: number;
+  dwellRecords: number;
+}
+
+export interface iDemographicsBucket {
+  utc: number;
+  local: string;
+  male: number;
+  female: number;
+}
+export interface iDemographicsResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  timezone: string;
+  buckets: iDemographicsBucket[];
+}
+export interface iOverviewSummaryProps {
+  liveOccupancy: number | null;
+  todayFootfall: number | null;
+  avgDwellMinutes: number | null;
+  occupancyChange?: number | null;
+  footfallChange?: number | null;
+  dwellChange?: number | null;
+  isLoading?: boolean;
+}
+
+export interface iOccupancyChartProps {
+  buckets: iOccupancyBucket[];
+  isLoading?: boolean;
+}
+
+export interface iDemographicsAnalysisChartProps {
+  buckets: iDemographicsBucket[];
+  isLoading?: boolean;
+}
+
+export interface iDemographicsDonutChartProps {
+  buckets: iDemographicsBucket[];
+  isLoading?: boolean;
+}
+
+export interface iOverviewProps {
+  siteId: string;
+};

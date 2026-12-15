@@ -4,15 +4,7 @@ import { useApi } from "../hooks/useApi";
 import { API_ENDPOINTS } from "../constants/apiEndpoints";
 import { useAuth } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
-
-interface iLoginData {
-  email: string;
-  password: string;
-}
-
-interface iLoginResponse {
-  token: string;
-}
+import type { iLoginData, iLoginResponse } from "../types";
 
 const LoginForm = () => {
   const { apiRequest, error, isLoading } = useApi<iLoginResponse>();

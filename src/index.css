@@ -12,6 +12,7 @@
 
   /* brand */
   --primary: #114f4f;
+  --secondary: #99d5d5;
 
   /* ui */
   --border: #d1d5db;
@@ -32,7 +33,8 @@
 
   /* brand */
   --color-primary: var(--primary);
-
+  --color-secondary: var(--secondary);
+  
   /* ui */
   --color-border: var(--border);
 
