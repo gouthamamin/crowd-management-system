@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useAuth } from "./useAuth";
 import { io, Socket } from "socket.io-client";
+import type { AlertEventPayload, LiveOccupancyPayload } from "../types";
 
 export const useSocket = () => {
   const { accessToken } = useAuth();
@@ -23,8 +24,20 @@ export const useSocket = () => {
       console.log("socket: connected:", socket.id);
     });
 
+    socket.on("disconnect", (reason) => {
+      console.log("socket: disconnected:", reason);
+    });
+
     socket.on("connect_error", (err) => {
       console.error("socket: connection error:", err.message);
+    });
+
+    socket.on("alert", (data: AlertEventPayload) => {
+      console.log("socket: alert:", data);
+    });
+
+    socket.on("live_occupancy", (data: LiveOccupancyPayload) => {
+      console.log("socket: live_occupancy:", data);
     });
 
     return () => {

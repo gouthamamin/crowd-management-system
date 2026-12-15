@@ -160,3 +160,28 @@ export interface iPaginationProps {
   totalPages: number | null;
   onPageChange: (page: number) => void;
 }
+
+export interface AlertEventPayload {
+  direction: string;
+  eventId: string;
+  personId: string;
+  personName: string;
+  severity: string;
+  siteId: string;
+  siteName: string;
+  ts: number;
+  zoneId: string;
+  zoneName: string;
+}
+
+export interface LiveOccupancyPayload {
+  genderCount: {
+    male: number;
+    female: number;
+  };
+  siteId: string;
+  siteOccupancy: number;
+  ts: number;
+  zoneId: string;
+  zoneOccupancy: number;
+}
