@@ -4,6 +4,8 @@ import { IoHome, IoPeople } from "react-icons/io5";
 import { DashboardTabs, type iDashboardTabs, type iSidebarProps } from "../types";
 import { FaPowerOff } from "react-icons/fa6";
 import { useAuth } from "../hooks/useAuth";
+import { useModal } from "../hooks/useModal";
+import ConfirmationModal from "./modals/ConfirmationModal";
 
 const tabs: iDashboardTabs[] = [
   { id: DashboardTabs.OVERVIEW, label: "Overview", icon: IoHome },
@@ -13,10 +15,29 @@ const tabs: iDashboardTabs[] = [
 const Sidebar = (props: iSidebarProps) => {
   const { activeTab, handleSetActivetab } = props;
   const { logout } = useAuth();
+  const { showModal, hideModal } = useModal();
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const labelClass = isCollapsed ? "hidden" : "hidden md:block";
   const itemJustifyClass = isCollapsed ? "justify-center" : "justify-center md:justify-start";
+
+  const handleLogout = () => {
+    showModal(
+      <div className="w-full h-full flex items-center justify-center">
+        <ConfirmationModal
+          title="Logout"
+          description="Are you sure you want to log out?"
+          confirmText="Yes"
+          cancelText="No"
+          submitCallback={() => {
+            hideModal();
+            logout();
+          }}
+          closeCallback={hideModal}
+        />
+      </div>
+    );
+  };
 
   return (
     <div
@@ -59,7 +80,7 @@ const Sidebar = (props: iSidebarProps) => {
 
       <button
         type="button"
-        onClick={logout}
+        onClick={handleLogout}
         title={isCollapsed ? "Logout" : undefined}
         className={`flex items-center ${itemJustifyClass} gap-2.5 text-left px-3 py-2 rounded-md text-sm cursor-pointer hover:bg-white/10`}
       >
