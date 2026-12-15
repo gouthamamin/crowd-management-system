@@ -186,3 +186,7 @@ export interface LiveOccupancyPayload {
   zoneId: string;
   zoneOccupancy: number;
 }
+
+export interface iSeverityBadgeProps {
+  severity: string;
+}
