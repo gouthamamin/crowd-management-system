@@ -33,7 +33,12 @@ export const useApi = <T,>() => {
         return null;
       }
       if (!response.ok) {
-        throw new Error(`HTTP Error: ${response.status}`);
+        const errorData = await response.json().catch(() => null);
+        const message =
+          errorData?.message ||
+          errorData?.error ||
+          (response.status === 401 ? "Invalid email or password" : `HTTP Error: ${response.status}`);
+        throw new Error(message);
       }
       const data: T = await response.json();
       setResponse(data);
