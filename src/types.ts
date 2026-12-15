@@ -138,3 +138,7 @@ export interface iOverviewProps {
 export interface iCrowdEntriesProps {
   siteId: string;
 }
+export interface iCrowdEntriesTableProps {
+  records: iEntryExitRecord[];
+  isLoading?: boolean;
+}
