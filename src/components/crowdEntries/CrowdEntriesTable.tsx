@@ -32,8 +32,12 @@ const CrowdEntriesTable = (props: iCrowdEntriesTableProps) => {
           <th className="w-[15%] py-3.5 px-4 whitespace-nowrap">Dwell Time</th>
         </tr>
       </thead>
-      <tbody className="divide-y divide-border/60 text-xs sm:text-sm text-text-secondary">
-        {isLoading ? (
+      <tbody
+        className={`divide-y divide-border/60 text-xs sm:text-sm text-text-secondary transition-opacity ${
+          isLoading && records.length > 0 ? "opacity-50" : ""
+        }`}
+      >
+        {isLoading && records.length === 0 ? (
           <tr>
             <td colSpan={5} className="py-8 text-center">
               Loading...
