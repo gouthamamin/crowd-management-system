@@ -3,6 +3,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useApi } from "../../hooks/useApi";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import OverviewSummary from "./OverviewSummary";
+import OccupancyChart from "./OccupancyChart";
 import { IoCalendarOutline } from "react-icons/io5";
 import type { iDwellResponse, iFootfallResponse, iOccupancyResponse } from "../../types";
 
@@ -79,6 +80,11 @@ const Overview = (props: iOverviewProps) => {
           isLoading={isLoading}
         />
       </div>
+
+      <OccupancyChart
+        buckets={occupancy?.buckets ?? []}
+        isLoading={isLoading}
+      />
     </div>
   );
 };
