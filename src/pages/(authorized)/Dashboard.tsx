@@ -45,13 +45,15 @@ const Dashboard = () => {
       <Sidebar activeTab={activeTab} handleSetActivetab={handleSetActivetab} />
 
       {/* content */}
-      <div className="flex-1 min-w-0 bg-background overflow-y-auto">
+      <div className="flex-1 min-w-0 bg-background flex flex-col">
         <DashboardHeader
           sites={sites ?? []}
           selectedSiteId={selectedSiteId}
           onSiteChange={setSelectedSiteId}
         />
-        <ActiveTab siteId={selectedSiteId} />
+        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto">
+          <ActiveTab siteId={selectedSiteId} />
+        </div>
       </div>
     </div>
   );
