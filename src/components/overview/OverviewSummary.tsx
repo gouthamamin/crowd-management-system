@@ -1,10 +1,10 @@
-import { IoTrendingDown, IoTrendingUp } from "react-icons/io5";
 import type { iOverviewSummaryProps } from "../../types";
 import { formatDwellTime } from "../../utils/TimeUtils";
+import TrendIndicator from "./TrendIndicator";
 
 const OverviewSummary = (props: iOverviewSummaryProps) => {
-  const { liveOccupancy, todayFootfall, avgDwellMinutes, isLoading = false, } = props;
-  
+  const { liveOccupancy, todayFootfall, avgDwellMinutes, occupancyChange, footfallChange, dwellChange, isLoading = false, } = props;
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
       {/* live occupancy + today's footfall */}
@@ -14,24 +14,14 @@ const OverviewSummary = (props: iOverviewSummaryProps) => {
           <p className="text-2xl sm:text-3xl font-semibold text-text mt-2">
             {isLoading ? "..." : liveOccupancy !== null ? liveOccupancy.toLocaleString() : "--"}
           </p>
-          <div className="flex flex-col gap-0.5 mt-3">
-            <IoTrendingUp className="w-4 h-4 text-success" />
-            <span className="text-xs text-text-secondary">
-              -- More than yesterday
-            </span>
-          </div>
+          <TrendIndicator change={occupancyChange} />
         </div>
         <div className="pt-4 sm:pt-0 sm:pl-6">
           <p className="text-md font-medium text-text">Today's Footfall</p>
           <p className="text-2xl sm:text-3xl font-semibold text-text mt-2">
             {isLoading ? "..." : todayFootfall !== null ? todayFootfall.toLocaleString() : "--"}
           </p>
-          <div className="flex flex-col gap-0.5 mt-3">
-            <IoTrendingDown className="w-4 h-4 text-error" />
-            <span className="text-xs text-text-secondary">
-              -- Less than yesterday
-            </span>
-          </div>
+          <TrendIndicator change={footfallChange} />
         </div>
       </div>
 
@@ -42,12 +32,7 @@ const OverviewSummary = (props: iOverviewSummaryProps) => {
         <p className="text-2xl sm:text-3xl font-semibold text-text mt-2">
           {isLoading ? "..." : formatDwellTime(avgDwellMinutes)}
         </p>
-        <div className="flex flex-col gap-0.5 mt-3">
-          <IoTrendingUp className="w-4 h-4 text-success" />
-          <span className="text-xs text-text-secondary">
-            -- More than yesterday
-          </span>
-        </div>
+        <TrendIndicator change={dwellChange} />
       </div>
 
     </div>

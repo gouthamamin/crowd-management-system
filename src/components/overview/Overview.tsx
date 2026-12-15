@@ -7,19 +7,17 @@ import OccupancyChart from "./OccupancyChart";
 import DemographicsAnalysisChart from "./DemographicsAnalysisChart";
 import DemographicsDonutChart from "./DemographicsDonutChart";
 import { IoCalendarOutline } from "react-icons/io5";
-import type { iDemographicsResponse, iDwellResponse, iFootfallResponse, iOccupancyResponse } from "../../types";
+import type { iDemographicsResponse, iDwellResponse, iFootfallResponse, iOccupancyResponse, iOverviewProps } from "../../types";
 
-interface iOverviewProps {
-  siteId: string;
-};
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-const getTodayRangeUtc = (hours: number) => {
-  const now = Date.now();
-  const oneDayMs = hours * 60 * 60 * 1000;
+const getTodayRangeUtc = () => {
+  const startOfDay = new Date();
+  startOfDay.setHours(0, 0, 0, 0);
 
   return {
-    fromUtc: now - oneDayMs,
-    toUtc: now,
+    fromUtc: startOfDay.getTime(),
+    toUtc: Date.now(),
   };
 };
 
@@ -31,9 +29,25 @@ const Overview = (props: iOverviewProps) => {
   const [occupancy, setOccupancy] = useState<iOccupancyResponse | null>(null);
   const [footfall, setFootfall] = useState<iFootfallResponse | null>(null);
   const [dwell, setDwell] = useState<iDwellResponse | null>(null);
+  const [yesterdayOccupancy, setYesterdayOccupancy] = useState<iOccupancyResponse | null>(null);
+  const [yesterdayFootfall, setYesterdayFootfall] = useState<iFootfallResponse | null>(null);
+  const [yesterdayDwell, setYesterdayDwell] = useState<iDwellResponse | null>(null);
   const [demographics, setDemographics] = useState<iDemographicsResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
+  const getLatestOccupancy = (res: iOccupancyResponse | null): number | null => {
+    if (!res || res.buckets.length === 0) return null;
+    return Math.round(res.buckets[res.buckets.length - 1].avg);
+  };
+
+  const getFootfallCount = (res: iFootfallResponse | null): number | null => {
+    return res?.footfall ?? res?.total ?? res?.count ?? null;
+  };
+
+  const getChangePercent = (today: number | null, yesterday: number | null): number | null => {
+    if (today === null || yesterday === null || yesterday === 0) return null;
+    return Math.round(((today - yesterday) / yesterday) * 100);
+  };
 
   useEffect(() => {
     if (!siteId) return;
@@ -42,29 +56,52 @@ const Overview = (props: iOverviewProps) => {
       setIsLoading(true);
       const baseUrl = import.meta.env.VITE_API_BASE_URL;
       const headers: Record<string, string> = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
-      const body = { siteId, ...getTodayRangeUtc(2) };
+      const todayRange = getTodayRangeUtc();
+      const body = { siteId, ...todayRange };
+      const yesterdayBody = {
+        siteId,
+        fromUtc: todayRange.fromUtc - ONE_DAY_MS,
+        toUtc: todayRange.toUtc - ONE_DAY_MS,
+      };
 
-      const [occupancyRes, footfallRes, dwellRes, demographicsRes] = await Promise.all([
+      const [
+        occupancyRes,
+        footfallRes,
+        dwellRes,
+        demographicsRes,
+        yOccupancyRes,
+        yFootfallRes,
+        yDwellRes,
+      ] = await Promise.all([
         apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", headers, body }),
         apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", headers, body }),
         apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", headers, body }),
         apiRequest({ url: baseUrl + API_ENDPOINTS.DEMOGRAPHICS, method: "POST", headers, body }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", headers, body: yesterdayBody }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", headers, body: yesterdayBody }),
+        apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", headers, body: yesterdayBody }),
       ]);
 
-      console.log({ occupancyRes, footfallRes, dwellRes, demographicsRes });
       setOccupancy(occupancyRes as iOccupancyResponse | null);
       setFootfall(footfallRes as iFootfallResponse | null);
       setDwell(dwellRes as iDwellResponse | null);
       setDemographics(demographicsRes as iDemographicsResponse | null);
+      setYesterdayOccupancy(yOccupancyRes as iOccupancyResponse | null);
+      setYesterdayFootfall(yFootfallRes as iFootfallResponse | null);
+      setYesterdayDwell(yDwellRes as iDwellResponse | null);
       setIsLoading(false);
     };
 
     loadSummary();
   }, [siteId]);
 
-  const latestOccupancy = occupancy && occupancy.buckets.length > 0 ? occupancy.buckets[occupancy.buckets.length - 1].avg : null;
-  const footfallCount = footfall?.footfall ?? footfall?.total ?? footfall?.count ?? null;
+  const latestOccupancy = getLatestOccupancy(occupancy);
+  const footfallCount = getFootfallCount(footfall);
   const avgDwellMinutes = dwell ? dwell.avgDwellMinutes : null;
+
+  const occupancyChange = getChangePercent(latestOccupancy, getLatestOccupancy(yesterdayOccupancy));
+  const footfallChange = getChangePercent(footfallCount, getFootfallCount(yesterdayFootfall));
+  const dwellChange = getChangePercent(avgDwellMinutes, yesterdayDwell ? yesterdayDwell.avgDwellMinutes : null);
 
   return (
     <div className="p-4 sm:p-6 flex flex-col gap-4 h-full overflow-y-auto">
@@ -82,6 +119,9 @@ const Overview = (props: iOverviewProps) => {
           liveOccupancy={latestOccupancy}
           todayFootfall={footfallCount}
           avgDwellMinutes={avgDwellMinutes}
+          occupancyChange={occupancyChange}
+          footfallChange={footfallChange}
+          dwellChange={dwellChange}
           isLoading={isLoading}
         />
       </div>

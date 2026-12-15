@@ -85,6 +85,9 @@ export interface iOverviewSummaryProps {
   liveOccupancy: number | null;
   todayFootfall: number | null;
   avgDwellMinutes: number | null;
+  occupancyChange?: number | null;
+  footfallChange?: number | null;
+  dwellChange?: number | null;
   isLoading?: boolean;
 }
 
@@ -102,3 +105,7 @@ export interface iDemographicsDonutChartProps {
   buckets: iDemographicsBucket[];
   isLoading?: boolean;
 }
+
+export interface iOverviewProps {
+  siteId: string;
+};
