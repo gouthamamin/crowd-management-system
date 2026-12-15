@@ -25,7 +25,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchSites = async () => {
       const data = await apiRequest({
-        url: import.meta.env.VITE_API_BASE_URL + API_ENDPOINTS.SITES,
+        url: API_ENDPOINTS.SITES,
       });
       if (data && data.length > 0) {
         setSelectedSiteId(data[0].siteId);

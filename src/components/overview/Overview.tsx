@@ -43,7 +43,6 @@ const Overview = (props: iOverviewProps) => {
 
     const loadSummary = async () => {
       setIsLoading(true);
-      const baseUrl = import.meta.env.VITE_API_BASE_URL;
       const todayRange = getTodayRangeUtc();
       const body = { siteId, ...todayRange };
       const yesterdayBody = {
@@ -61,13 +60,13 @@ const Overview = (props: iOverviewProps) => {
         yFootfallRes,
         yDwellRes,
       ] = await Promise.all([
-        apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", body }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", body }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", body }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.DEMOGRAPHICS, method: "POST", body }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.OCCUPANCY, method: "POST", body: yesterdayBody }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.FOOTFALL, method: "POST", body: yesterdayBody }),
-        apiRequest({ url: baseUrl + API_ENDPOINTS.DWELL, method: "POST", body: yesterdayBody }),
+        apiRequest({ url: API_ENDPOINTS.OCCUPANCY, method: "POST", body }),
+        apiRequest({ url: API_ENDPOINTS.FOOTFALL, method: "POST", body }),
+        apiRequest({ url: API_ENDPOINTS.DWELL, method: "POST", body }),
+        apiRequest({ url: API_ENDPOINTS.DEMOGRAPHICS, method: "POST", body }),
+        apiRequest({ url: API_ENDPOINTS.OCCUPANCY, method: "POST", body: yesterdayBody }),
+        apiRequest({ url: API_ENDPOINTS.FOOTFALL, method: "POST", body: yesterdayBody }),
+        apiRequest({ url: API_ENDPOINTS.DWELL, method: "POST", body: yesterdayBody }),
       ]);
 
       setOccupancy(occupancyRes as iOccupancyResponse | null);

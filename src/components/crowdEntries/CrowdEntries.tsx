@@ -26,7 +26,7 @@ const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
       setIsLoading(true);
 
       const data = await apiRequest({
-        url: import.meta.env.VITE_API_BASE_URL + API_ENDPOINTS.ENTRY_EXIT,
+        url: API_ENDPOINTS.ENTRY_EXIT,
         method: "POST",
         body: {
           siteId,

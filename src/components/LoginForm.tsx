@@ -20,7 +20,7 @@ const LoginForm = () => {
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = await apiRequest({
-      url: import.meta.env.VITE_API_BASE_URL + API_ENDPOINTS.LOGIN,
+      url: API_ENDPOINTS.LOGIN,
       method: "POST",
       body: loginFormData
     });
