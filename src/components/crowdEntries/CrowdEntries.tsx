@@ -6,13 +6,20 @@ import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import type { iCrowdEntriesProps, iEntryExitRecord, iEntryExitResponse } from "../../types";
 import { getTodayRangeUtc } from "../../utils/TimeUtils";
 import CrowdEntriesTable from "./CrowdEntriesTable";
+import Pagination from "../Pagination";
 
 
 const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
   const { accessToken } = useAuth();
   const { apiRequest } = useApi<iEntryExitResponse>();
   const [records, setRecords] = useState<iEntryExitRecord[]>([]);
+  const [pageNumber, setPageNumber] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    setPageNumber(1);
+  }, [siteId]);
 
   useEffect(() => {
     if (!siteId) return;
@@ -28,17 +35,18 @@ const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
         body: {
           siteId,
           ...getTodayRangeUtc(),
-          pageNumber: 1,
+          pageNumber,
           pageSize: 10,
         },
       });
 
       setRecords(data?.records ?? []);
+      setTotalPages(data?.totalPages ?? null);
       setIsLoading(false);
     };
 
     fetchEntries();
-  }, [siteId]);
+  }, [siteId, pageNumber]);
 
   return (
     <div className="p-4 sm:p-6 flex flex-col gap-4">
@@ -55,6 +63,12 @@ const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
           <CrowdEntriesTable records={records} isLoading={isLoading} />
         </div>
       </div>
+
+      <Pagination
+        currentPage={pageNumber}
+        totalPages={totalPages}
+        onPageChange={setPageNumber}
+      />
     </div>
   );
 };

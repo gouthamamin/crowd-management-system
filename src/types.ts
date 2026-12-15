@@ -142,3 +142,9 @@ export interface iCrowdEntriesTableProps {
   records: iEntryExitRecord[];
   isLoading?: boolean;
 }
+
+export interface iPaginationProps {
+  currentPage: number;
+  totalPages: number | null;
+  onPageChange: (page: number) => void;
+}
