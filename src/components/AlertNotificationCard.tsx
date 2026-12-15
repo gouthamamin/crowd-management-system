@@ -6,6 +6,8 @@ import SeverityBadge from "./SeverityBadge";
 const DIRECTION_LABELS: Record<string, string> = {
   entry: "Entered",
   exit: "Exited",
+  "zone-entry": "Entered",
+  "zone-exit": "Exited",
 };
 
 const AlertNotificationCard = (props: iAlertNotificationCardProps) => {
