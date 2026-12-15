@@ -5,4 +5,5 @@ export const API_ENDPOINTS = {
   FOOTFALL: "/analytics/footfall",
   DWELL: "/analytics/dwell",
   DEMOGRAPHICS: "/analytics/demographics",
+  ENTRY_EXIT: "/analytics/entry-exit"
 };

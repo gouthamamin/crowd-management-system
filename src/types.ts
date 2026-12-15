@@ -91,6 +91,31 @@ export interface iOverviewSummaryProps {
   isLoading?: boolean;
 }
 
+export interface iEntryExitRecord {
+  personId: string;
+  personName: string;
+  gender: string;
+  zoneId: string;
+  zoneName: string;
+  severity: string;
+  entryUtc: number;
+  entryLocal: string;
+  exitUtc: number | null;
+  exitLocal: string | null;
+  dwellMinutes: number | null;
+}
+
+export interface iEntryExitResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  pageSize: number;
+  pageNumber: number;
+  totalRecords: number;
+  totalPages: number;
+  records: iEntryExitRecord[];
+}
+
 export interface iOccupancyChartProps {
   buckets: iOccupancyBucket[];
   isLoading?: boolean;
@@ -109,3 +134,17 @@ export interface iDemographicsDonutChartProps {
 export interface iOverviewProps {
   siteId: string;
 };
+
+export interface iCrowdEntriesProps {
+  siteId: string;
+}
+export interface iCrowdEntriesTableProps {
+  records: iEntryExitRecord[];
+  isLoading?: boolean;
+}
+
+export interface iPaginationProps {
+  currentPage: number;
+  totalPages: number | null;
+  onPageChange: (page: number) => void;
+}
