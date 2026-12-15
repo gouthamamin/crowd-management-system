@@ -74,3 +74,8 @@ export interface iOverviewSummaryProps {
   avgDwellMinutes: number | null;
   isLoading?: boolean;
 }
+
+export interface iOccupancyChartProps {
+  buckets: iOccupancyBucket[];
+  isLoading?: boolean;
+}
