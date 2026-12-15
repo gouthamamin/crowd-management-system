@@ -51,7 +51,7 @@ const CrowdEntriesTable = (props: iCrowdEntriesTableProps) => {
           </tr>
         ) : (
           records.map((record) => (
-            <tr key={record.personId} className="hover:bg-background/50">
+            <tr key={`${record.personId}-${record.entryUtc}`} className="hover:bg-background/50">
               <td className="py-3 px-4">
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-8 rounded-full bg-primary/10 text-primary text-xs font-semibold flex items-center justify-center shrink-0">
