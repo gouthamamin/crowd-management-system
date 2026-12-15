@@ -7,6 +7,7 @@ import CrowdEntries from "../../components/crowdEntries/CrowdEntries";
 import { useApi } from "../../hooks/useApi";
 import { useAuth } from "../../hooks/useAuth";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
+import { useSocket } from "../../hooks/useSocket";
 
 const tabComponents: Record<DashboardTabs, ComponentType<{ siteId: string }>> = {
   [DashboardTabs.OVERVIEW]: Overview,
@@ -36,6 +37,9 @@ const Dashboard = () => {
 
     fetchSites();
   }, []);
+
+  // connect to socket.io for live updates
+  useSocket();
 
   const ActiveTab = tabComponents[activeTab];
 
