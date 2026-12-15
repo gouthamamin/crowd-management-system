@@ -36,3 +36,10 @@ export const getTodayRangeUtc = () => {
     toUtc: Date.now(),
   };
 };
+
+export const formatAlertTimestamp = (ts: number) => {
+  const d = new Date(ts);
+  const date = d.toLocaleDateString("en-US", { month: "long", day: "2-digit", year: "numeric" }).replace(",", "");
+  const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
+  return { date, time };
+};

@@ -120,6 +120,7 @@ export interface iDashboardHeaderProps {
   sites: iSite[];
   selectedSiteId: string;
   onSiteChange: (siteId: string) => void;
+  alerts: AlertEventPayload[];
 }
 
 export interface iSiteSelectorProps {
@@ -145,6 +146,7 @@ export interface iDemographicsDonutChartProps {
 
 export interface iOverviewProps {
   siteId: string;
+  liveOccupancy?: LiveOccupancyPayload | null;
 };
 
 export interface iCrowdEntriesProps {
@@ -159,4 +161,40 @@ export interface iPaginationProps {
   currentPage: number;
   totalPages: number | null;
   onPageChange: (page: number) => void;
+}
+
+export interface AlertEventPayload {
+  direction: string;
+  eventId: string;
+  personId: string;
+  personName: string;
+  severity: string;
+  siteId: string;
+  siteName: string;
+  ts: number;
+  zoneId: string;
+  zoneName: string;
+}
+
+export interface LiveOccupancyPayload {
+  genderCount: {
+    male: number;
+    female: number;
+  };
+  siteId: string;
+  siteOccupancy: number;
+  ts: number;
+  zoneId: string;
+  zoneOccupancy: number;
+}
+
+export interface iSeverityBadgeProps {
+  severity: string;
+}
+export interface iAlertNotificationCardProps {
+  ts: number;
+  personName: string;
+  direction: string;
+  zoneName: string;
+  severity: string;
 }
