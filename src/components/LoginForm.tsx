@@ -4,15 +4,7 @@ import { useApi } from "../hooks/useApi";
 import { API_ENDPOINTS } from "../constants/apiEndpoints";
 import { useAuth } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
-
-interface iLoginData {
-  email: string;
-  password: string;
-}
-
-interface iLoginResponse {
-  token: string;
-}
+import type { iLoginData, iLoginResponse } from "../types";
 
 const LoginForm = () => {
   const { apiRequest, error, isLoading } = useApi<iLoginResponse>();
@@ -28,7 +20,7 @@ const LoginForm = () => {
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = await apiRequest({
-      url: import.meta.env.VITE_API_BASE_URL + API_ENDPOINTS.LOGIN,
+      endPoint: API_ENDPOINTS.LOGIN,
       method: "POST",
       body: loginFormData
     });

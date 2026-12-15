@@ -1,32 +1,64 @@
-# React + TypeScript + Vite
+# Crowd Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A real-time crowd analytics and venue monitoring dashboard.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework**: React 19
+- **Language**: TypeScript
+- **Bundler**: Vite
+- **Routing**: React Router v7 (with `React.lazy` + `Suspense` route/tab code-splitting)
+- **Styling**: Tailwind CSS v4
+- **Charts**: Recharts
+- **Real-Time**: Socket.IO Client
+- **Icons**: React Icons
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Install dependencies**
 
-## Expanding the Oxlint configuration
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+2. **Configure environment variables**
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+   Copy `.env.sample` to `.env` and set your backend API base URL:
+
+   ```env
+   VITE_API_BASE_URL=<api-base-url>
+   ```
+
+3. **Run the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+## Scripts
+
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Type-check with `tsc -b` and build for production
+- `npm run lint` — Run `oxlint`
+- `npm run preview` — Preview the production build locally
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── crowdEntries/   # Crowd entries page and table
+│   ├── modals/         # Alerts drawer modal
+│   ├── overview/       # Summary cards, occupancy & demographics charts
+│   ├── DashboardHeader.tsx
+│   ├── LoadingFallback.tsx
+│   ├── LoginForm.tsx
+│   ├── PageHeader.tsx
+│   ├── Pagination.tsx
+│   └── Sidebar.tsx
+├── constants/          # API endpoint paths
+├── context/            # Auth and Modal providers
+├── hooks/              # useApi, useAuth, useModal, useOverviewData, useSocket
+├── pages/              # Login and Dashboard pages
+└── utils/              # Time formatting and ProtectedRoute
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
