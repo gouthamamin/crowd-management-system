@@ -1,5 +1,6 @@
 import type { iDashboardHeaderProps } from "../types";
 import SiteSelector from "./SiteSelector";
+import { FaRegBell } from "react-icons/fa6";
 
 const DashboardHeader = (props: iDashboardHeaderProps) => {
   const { sites, selectedSiteId, onSiteChange } = props;
@@ -10,11 +11,22 @@ const DashboardHeader = (props: iDashboardHeaderProps) => {
         Crowd Solutions
       </h1>
       <div className="hidden sm:block h-5 w-px bg-border" />
-      <SiteSelector
-        sites={sites}
-        selectedSiteId={selectedSiteId}
-        onSiteChange={onSiteChange}
-      />
+
+      <div className="flex-1 flex justify-between items-center">
+        <SiteSelector
+          sites={sites}
+          selectedSiteId={selectedSiteId}
+          onSiteChange={onSiteChange}
+        />
+
+        <div className="relative inline-flex">
+          <FaRegBell className="w-5 h-5" />
+          <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-error text-white text-[10px] font-medium leading-none">
+            32
+          </span>
+        </div>
+      </div>
+
     </div>
   );
 };
