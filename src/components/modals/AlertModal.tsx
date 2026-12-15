@@ -15,7 +15,7 @@ const AlertModal = (props: iAlertModalProps) => {
   return (
     <div className="w-full h-full flex justify-end">
       <div
-        className="w-full max-w-sm h-full bg-white p-4 overflow-y-auto shadow-xl md:rounded-l-xl"
+        className="w-full max-w-sm h-full bg-white p-4 shadow-xl md:rounded-l-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center">
@@ -23,7 +23,7 @@ const AlertModal = (props: iAlertModalProps) => {
           <IoCloseSharp className="w-5 h-5 text-error cursor-pointer" onClick={closeCallback} />
         </div>
 
-        <div className="mt-4 flex flex-col gap-2">
+        <div className="mt-4 h-full flex flex-1 flex-col gap-2 overflow-y-auto">
           {data && data.length > 0 ? (
             data.map((alert) => (
               <AlertNotificationCard
