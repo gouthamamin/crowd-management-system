@@ -91,6 +91,31 @@ export interface iOverviewSummaryProps {
   isLoading?: boolean;
 }
 
+export interface iEntryExitRecord {
+  personId: string;
+  personName: string;
+  gender: string;
+  zoneId: string;
+  zoneName: string;
+  severity: string;
+  entryUtc: number;
+  entryLocal: string;
+  exitUtc: number | null;
+  exitLocal: string | null;
+  dwellMinutes: number | null;
+}
+
+export interface iEntryExitResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  pageSize: number;
+  pageNumber: number;
+  totalRecords: number;
+  totalPages: number;
+  records: iEntryExitRecord[];
+}
+
 export interface iOccupancyChartProps {
   buckets: iOccupancyBucket[];
   isLoading?: boolean;
