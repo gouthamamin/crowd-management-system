@@ -36,3 +36,41 @@ export interface iSidebarProps {
   activeTab: DashboardTabs;
   handleSetActivetab: (tabId: DashboardTabs) => void;
 }
+
+export interface iOccupancyBucket {
+  utc: number;
+  local: string;
+  avg: number;
+}
+
+export interface iOccupancyResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  timezone: string;
+  buckets: iOccupancyBucket[];
+}
+
+export interface iFootfallResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  footfall?: number;
+  total?: number;
+  count?: number;
+}
+
+export interface iDwellResponse {
+  siteId: string;
+  fromUtc: number;
+  toUtc: number;
+  avgDwellMinutes: number;
+  dwellRecords: number;
+}
+
+export interface iOverviewSummaryProps {
+  liveOccupancy: number | null;
+  todayFootfall: number | null;
+  avgDwellMinutes: number | null;
+  isLoading?: boolean;
+}
