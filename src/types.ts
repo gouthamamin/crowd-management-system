@@ -109,3 +109,7 @@ export interface iDemographicsDonutChartProps {
 export interface iOverviewProps {
   siteId: string;
 };
+
+export interface iCrowdEntriesProps {
+  siteId: string;
+}
