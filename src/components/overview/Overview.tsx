@@ -62,7 +62,7 @@ const Overview = (props: iOverviewProps) => {
   const avgDwellMinutes = dwell ? dwell.avgDwellMinutes : null;
 
   return (
-    <div className="p-4 sm:p-6 flex flex-col gap-4">
+    <div className="p-4 sm:p-6 flex flex-col gap-4 h-full overflow-y-auto">
       <div className="flex items-center justify-between">
         <h2 className="text-lg sm:text-xl font-semibold text-text">Overview</h2>
         <div className="flex items-center gap-2 bg-surface border border-border rounded-lg px-3 py-1.5 text-xs sm:text-sm text-text">

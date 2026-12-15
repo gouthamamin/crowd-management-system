@@ -45,7 +45,7 @@ const Dashboard = () => {
       <Sidebar activeTab={activeTab} handleSetActivetab={handleSetActivetab} />
 
       {/* content */}
-      <div className="w-[85%] bg-background">
+      <div className="flex-1 min-w-0 bg-background overflow-y-auto">
         <div className="bg-surface p-3 sm:p-4 flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-4 border-b border-border">
           <h1 className="text-sm sm:text-base font-medium tracking-wide">Crowd Solutions</h1>
           <div className="hidden sm:block h-5 w-px bg-border" />
