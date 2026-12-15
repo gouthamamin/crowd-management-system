@@ -98,3 +98,7 @@ export interface iDemographicsAnalysisChartProps {
   isLoading?: boolean;
 }
 
+export interface iDemographicsDonutChartProps {
+  buckets: iDemographicsBucket[];
+  isLoading?: boolean;
+}
