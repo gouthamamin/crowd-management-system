@@ -198,3 +198,8 @@ export interface iAlertNotificationCardProps {
   zoneName: string;
   severity: string;
 }
+
+export interface iPageHeaderProps {
+  title: string;
+  dateLabel?: string;
+}
