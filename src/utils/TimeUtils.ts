@@ -16,3 +16,14 @@ export const formatMinutesToHHMM = (minutes: number | null): string => {
   const mins = Math.round(minutes % 60);
   return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
 };
+
+export const formatLocalTime12Hour = (local: string | null): string => {
+  if (!local) return "--";
+  const timePart = local.split(" ")[1];
+  if (!timePart) return local;
+  const [hourStr, minStr] = timePart.split(":");
+  const hour = Number(hourStr);
+  const period = hour >= 12 ? "PM" : "AM";
+  const hour12 = hour % 12 || 12;
+  return `${String(hour12).padStart(2, "0")}:${minStr} ${period}`;
+};
