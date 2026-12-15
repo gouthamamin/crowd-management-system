@@ -93,3 +93,8 @@ export interface iOccupancyChartProps {
   isLoading?: boolean;
 }
 
+export interface iDemographicsAnalysisChartProps {
+  buckets: iDemographicsBucket[];
+  isLoading?: boolean;
+}
+
