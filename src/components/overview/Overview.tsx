@@ -8,18 +8,9 @@ import DemographicsAnalysisChart from "./DemographicsAnalysisChart";
 import DemographicsDonutChart from "./DemographicsDonutChart";
 import { IoCalendarOutline } from "react-icons/io5";
 import type { iDemographicsResponse, iDwellResponse, iFootfallResponse, iOccupancyResponse, iOverviewProps } from "../../types";
+import { getTodayRangeUtc } from "../../utils/TimeUtils";
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-
-const getTodayRangeUtc = () => {
-  const startOfDay = new Date();
-  startOfDay.setHours(0, 0, 0, 0);
-
-  return {
-    fromUtc: startOfDay.getTime(),
-    toUtc: Date.now(),
-  };
-};
 
 const Overview = (props: iOverviewProps) => {
   const { siteId } = props;

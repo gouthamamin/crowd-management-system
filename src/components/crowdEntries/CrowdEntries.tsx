@@ -4,16 +4,9 @@ import { useAuth } from "../../hooks/useAuth";
 import { useApi } from "../../hooks/useApi";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import type { iCrowdEntriesProps, iEntryExitRecord, iEntryExitResponse } from "../../types";
+import { getTodayRangeUtc } from "../../utils/TimeUtils";
 import CrowdEntriesTable from "./CrowdEntriesTable";
 
-const getTodayRangeUtc = () => {
-  const startOfDay = new Date();
-  startOfDay.setHours(0, 0, 0, 0);
-  return {
-    fromUtc: startOfDay.getTime(),
-    toUtc: Date.now(),
-  };
-};
 
 const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
   const { accessToken } = useAuth();

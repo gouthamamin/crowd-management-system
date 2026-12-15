@@ -27,3 +27,12 @@ export const formatLocalTime12Hour = (local: string | null): string => {
   const hour12 = hour % 12 || 12;
   return `${String(hour12).padStart(2, "0")}:${minStr} ${period}`;
 };
+
+export const getTodayRangeUtc = () => {
+  const startOfDay = new Date();
+  startOfDay.setHours(0, 0, 0, 0);
+  return {
+    fromUtc: startOfDay.getTime(),
+    toUtc: Date.now(),
+  };
+};
