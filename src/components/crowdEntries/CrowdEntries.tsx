@@ -16,10 +16,6 @@ const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    setPageNumber(1);
-  }, [siteId]);
-
-  useEffect(() => {
     if (!siteId) return;
 
     const fetchEntries = async () => {

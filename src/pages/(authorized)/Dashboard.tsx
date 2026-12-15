@@ -57,7 +57,7 @@ const Dashboard = () => {
         />
         <div className="flex-1 min-w-0 min-h-0 overflow-y-auto">
           <Suspense fallback={<LoadingFallback />}>
-            <ActiveTab siteId={selectedSiteId} liveOccupancy={liveOccupancy} />
+            <ActiveTab key={selectedSiteId} siteId={selectedSiteId} liveOccupancy={liveOccupancy} />
           </Suspense>
         </div>
       </div>
