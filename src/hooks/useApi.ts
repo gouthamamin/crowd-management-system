@@ -3,7 +3,7 @@ import type { iRequestOptions } from "../types";
 import { useAuth } from "./useAuth";
 
 export const useApi = <T,>() => {
-  const { accessToken } = useAuth();
+  const { accessToken, logout } = useAuth();
   const [response, setResponse] = useState<T | null>(null);
   const [error, setError] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -28,6 +28,10 @@ export const useApi = <T,>() => {
         body: body ? JSON.stringify(body) : undefined,
       };
       const response = await fetch(url, options);
+      if (response.status === 401 && accessToken) {
+        logout();
+        return null;
+      }
       if (!response.ok) {
         throw new Error(`HTTP Error: ${response.status}`);
       }
