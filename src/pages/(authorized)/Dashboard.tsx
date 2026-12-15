@@ -1,7 +1,7 @@
 import { useEffect, useState, type ComponentType } from "react";
 import Sidebar from "../../components/Sidebar";
 import DashboardHeader from "../../components/DashboardHeader";
-import { DashboardTabs, type iSite } from "../../types";
+import { DashboardTabs, type iSite, type LiveOccupancyPayload } from "../../types";
 import Overview from "../../components/overview/Overview";
 import CrowdEntries from "../../components/crowdEntries/CrowdEntries";
 import { useApi } from "../../hooks/useApi";
@@ -9,7 +9,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { API_ENDPOINTS } from "../../constants/apiEndpoints";
 import { useSocket } from "../../hooks/useSocket";
 
-const tabComponents: Record<DashboardTabs, ComponentType<{ siteId: string }>> = {
+const tabComponents: Record<DashboardTabs, ComponentType<{ siteId: string; liveOccupancy?: LiveOccupancyPayload | null }>> = {
   [DashboardTabs.OVERVIEW]: Overview,
   [DashboardTabs.CROWD_ENTRIES]: CrowdEntries,
 };
@@ -39,7 +39,7 @@ const Dashboard = () => {
   }, []);
 
   // connect to socket.io for live updates
-  const { alerts } = useSocket();
+  const { alerts, liveOccupancy } = useSocket();
 
   const ActiveTab = tabComponents[activeTab];
 
@@ -57,7 +57,7 @@ const Dashboard = () => {
           alerts= {alerts}
         />
         <div className="flex-1 min-w-0 min-h-0 overflow-y-auto">
-          <ActiveTab siteId={selectedSiteId} />
+          <ActiveTab siteId={selectedSiteId} liveOccupancy={liveOccupancy} />
         </div>
       </div>
     </div>

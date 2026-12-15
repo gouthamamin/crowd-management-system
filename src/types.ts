@@ -146,6 +146,7 @@ export interface iDemographicsDonutChartProps {
 
 export interface iOverviewProps {
   siteId: string;
+  liveOccupancy?: LiveOccupancyPayload | null;
 };
 
 export interface iCrowdEntriesProps {

@@ -13,7 +13,7 @@ import { getTodayRangeUtc } from "../../utils/TimeUtils";
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 const Overview = (props: iOverviewProps) => {
-  const { siteId } = props;
+  const { siteId, liveOccupancy } = props;
   const { accessToken } = useAuth();
   const { apiRequest } = useApi();
 
@@ -87,10 +87,11 @@ const Overview = (props: iOverviewProps) => {
   }, [siteId]);
 
   const latestOccupancy = getLatestOccupancy(occupancy);
+  const currentOccupancy = liveOccupancy && liveOccupancy.siteId === siteId ? liveOccupancy.siteOccupancy: latestOccupancy;
   const footfallCount = getFootfallCount(footfall);
   const avgDwellMinutes = dwell ? dwell.avgDwellMinutes : null;
 
-  const occupancyChange = getChangePercent(latestOccupancy, getLatestOccupancy(yesterdayOccupancy));
+  const occupancyChange = getChangePercent(currentOccupancy, getLatestOccupancy(yesterdayOccupancy));
   const footfallChange = getChangePercent(footfallCount, getFootfallCount(yesterdayFootfall));
   const dwellChange = getChangePercent(avgDwellMinutes, yesterdayDwell ? yesterdayDwell.avgDwellMinutes : null);
 
@@ -107,7 +108,7 @@ const Overview = (props: iOverviewProps) => {
       <div>
         <h3 className="text-sm sm:text-base font-medium text-text mb-3">Occupancy</h3>
         <OverviewSummary
-          liveOccupancy={latestOccupancy}
+          liveOccupancy={currentOccupancy}
           todayFootfall={footfallCount}
           avgDwellMinutes={avgDwellMinutes}
           occupancyChange={occupancyChange}
