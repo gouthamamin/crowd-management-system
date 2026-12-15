@@ -39,7 +39,7 @@ const Dashboard = () => {
   }, []);
 
   // connect to socket.io for live updates
-  useSocket();
+  const { alerts } = useSocket();
 
   const ActiveTab = tabComponents[activeTab];
 
@@ -54,6 +54,7 @@ const Dashboard = () => {
           sites={sites ?? []}
           selectedSiteId={selectedSiteId}
           onSiteChange={setSelectedSiteId}
+          alertCount= {alerts.length}
         />
         <div className="flex-1 min-w-0 min-h-0 overflow-y-auto">
           <ActiveTab siteId={selectedSiteId} />

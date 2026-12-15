@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "./useAuth";
 import { io, Socket } from "socket.io-client";
 import type { AlertEventPayload, LiveOccupancyPayload } from "../types";
@@ -6,6 +6,7 @@ import type { AlertEventPayload, LiveOccupancyPayload } from "../types";
 export const useSocket = () => {
   const { accessToken } = useAuth();
   const socketRef = useRef<Socket | null>(null);
+  const [alerts, setAlerts] = useState<AlertEventPayload[]>([]);
 
   useEffect(() => {
     if (!accessToken) return;
@@ -34,6 +35,7 @@ export const useSocket = () => {
 
     socket.on("alert", (data: AlertEventPayload) => {
       console.log("socket: alert:", data);
+      setAlerts((prev) => [...prev, data]);
     });
 
     socket.on("live_occupancy", (data: LiveOccupancyPayload) => {
@@ -45,4 +47,6 @@ export const useSocket = () => {
       socketRef.current = null;
     };
   }, [accessToken]);
+
+  return { alerts };
 };

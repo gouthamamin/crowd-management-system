@@ -3,7 +3,7 @@ import SiteSelector from "./SiteSelector";
 import { FaRegBell } from "react-icons/fa6";
 
 const DashboardHeader = (props: iDashboardHeaderProps) => {
-  const { sites, selectedSiteId, onSiteChange } = props;
+  const { sites, selectedSiteId, onSiteChange, alertCount } = props;
 
   return (
     <div className="bg-surface p-3 sm:p-4 flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-4 border-b border-border">
@@ -21,9 +21,9 @@ const DashboardHeader = (props: iDashboardHeaderProps) => {
 
         <div className="relative inline-flex">
           <FaRegBell className="w-5 h-5" />
-          <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-error text-white text-[10px] font-medium leading-none">
-            32
-          </span>
+          {alertCount > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-error text-white text-[10px] font-medium leading-none">
+            {alertCount > 99 ? "99+" : alertCount}
+          </span>}
         </div>
       </div>
 
