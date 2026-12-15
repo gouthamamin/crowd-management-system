@@ -7,6 +7,19 @@ import { FaRegBell } from "react-icons/fa6";
 const DashboardHeader = (props: iDashboardHeaderProps) => {
   const { sites, selectedSiteId, onSiteChange, alerts } = props;
   const [isAlertsOpen, setIsAlertsOpen] = useState(false);
+  const [readCount, setReadCount] = useState(0);
+
+  const unreadCount = Math.max(0, alerts.length - readCount);
+
+  const handleOpenAlerts = () => {
+    setIsAlertsOpen(true);
+    setReadCount(alerts.length);
+  };
+
+  const handleCloseAlerts = () => {
+    setIsAlertsOpen(false);
+    setReadCount(alerts.length);
+  };
 
   return (
     <div className="bg-surface p-3 sm:p-4 flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-4 border-b border-border">
@@ -22,17 +35,17 @@ const DashboardHeader = (props: iDashboardHeaderProps) => {
           onSiteChange={onSiteChange}
         />
 
-        <div className="relative inline-flex cursor-pointer" onClick={() => setIsAlertsOpen(true)}>
+        <div className="relative inline-flex cursor-pointer" onClick={handleOpenAlerts}>
           <FaRegBell className="w-5 h-5" />
-          {alerts.length > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-error text-white text-[10px] font-medium leading-none">
-            {alerts.length > 99 ? "99+" : alerts.length}
+          {unreadCount > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-error text-white text-[10px] font-medium leading-none">
+            {unreadCount > 99 ? "99+" : unreadCount}
           </span>}
         </div>
       </div>
 
       {isAlertsOpen && (
-        <div className="fixed inset-0 z-50 bg-black/30" onClick={() => setIsAlertsOpen(false)}>
-          <AlertModal data={alerts} closeCallback={() => setIsAlertsOpen(false)} />
+        <div className="fixed inset-0 z-50 bg-black/30" onClick={handleCloseAlerts}>
+          <AlertModal data={alerts} closeCallback={handleCloseAlerts} />
         </div>
       )}
     </div>
