@@ -1,18 +1,12 @@
-import { useModal } from "../hooks/useModal";
+import { useState } from "react";
 import type { iDashboardHeaderProps } from "../types";
 import AlertModal from "./modals/AlertModal";
 import SiteSelector from "./SiteSelector";
 import { FaRegBell } from "react-icons/fa6";
 
 const DashboardHeader = (props: iDashboardHeaderProps) => {
-  const { sites, selectedSiteId, onSiteChange, alertCount } = props;
-  const { showModal, hideModal } = useModal();
-
-  const handleNotificationIconClick = () => {
-    showModal(
-      <AlertModal closeCallback={hideModal} />
-    );
-  };
+  const { sites, selectedSiteId, onSiteChange, alerts } = props;
+  const [isAlertsOpen, setIsAlertsOpen] = useState(false);
 
   return (
     <div className="bg-surface p-3 sm:p-4 flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-4 border-b border-border">
@@ -28,14 +22,19 @@ const DashboardHeader = (props: iDashboardHeaderProps) => {
           onSiteChange={onSiteChange}
         />
 
-        <div className="relative inline-flex cursor-pointer" onClick={handleNotificationIconClick}>
+        <div className="relative inline-flex cursor-pointer" onClick={() => setIsAlertsOpen(true)}>
           <FaRegBell className="w-5 h-5" />
-          {alertCount > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-error text-white text-[10px] font-medium leading-none">
-            {alertCount > 99 ? "99+" : alertCount}
+          {alerts.length > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-error text-white text-[10px] font-medium leading-none">
+            {alerts.length > 99 ? "99+" : alerts.length}
           </span>}
         </div>
       </div>
 
+      {isAlertsOpen && (
+        <div className="fixed inset-0 z-50 bg-black/30" onClick={() => setIsAlertsOpen(false)}>
+          <AlertModal data={alerts} closeCallback={() => setIsAlertsOpen(false)} />
+        </div>
+      )}
     </div>
   );
 };

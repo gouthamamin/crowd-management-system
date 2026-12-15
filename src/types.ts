@@ -120,7 +120,7 @@ export interface iDashboardHeaderProps {
   sites: iSite[];
   selectedSiteId: string;
   onSiteChange: (siteId: string) => void;
-  alertCount: number;
+  alerts: AlertEventPayload[];
 }
 
 export interface iSiteSelectorProps {

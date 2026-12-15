@@ -54,7 +54,7 @@ const Dashboard = () => {
           sites={sites ?? []}
           selectedSiteId={selectedSiteId}
           onSiteChange={setSelectedSiteId}
-          alertCount= {alerts.length}
+          alerts= {alerts}
         />
         <div className="flex-1 min-w-0 min-h-0 overflow-y-auto">
           <ActiveTab siteId={selectedSiteId} />
