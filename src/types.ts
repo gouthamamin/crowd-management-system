@@ -203,3 +203,12 @@ export interface iPageHeaderProps {
   title: string;
   dateLabel?: string;
 }
+
+export interface iConfirmationModalProps {
+  title?: string;
+  description: string;
+  confirmText?: string;
+  cancelText?: string;
+  submitCallback: () => void;
+  closeCallback: () => void;
+}

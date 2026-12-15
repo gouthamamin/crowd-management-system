@@ -35,7 +35,7 @@
   /* brand */
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
-  
+
   /* ui */
   --color-border: var(--border);
 
@@ -43,4 +43,15 @@
   --color-success: var(--success);
   --color-error: var(--error);
   --color-warning: var(--warning);
+}
+
+
+@layer components {
+  .btn-primary {
+    @apply uppercase text-sm font-medium bg-primary text-white px-4 py-1 rounded-md cursor-pointer hover:bg-primary/90
+  }
+
+  .btn-secondary {
+    @apply uppercase text-sm font-medium bg-background border border-border px-4 py-1 rounded-md cursor-pointer hover:bg-background/90
+  }
 }
