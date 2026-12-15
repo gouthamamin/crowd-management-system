@@ -190,3 +190,10 @@ export interface LiveOccupancyPayload {
 export interface iSeverityBadgeProps {
   severity: string;
 }
+export interface iAlertNotificationCardProps {
+  ts: number;
+  personName: string;
+  direction: string;
+  zoneName: string;
+  severity: string;
+}
