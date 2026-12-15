@@ -46,7 +46,7 @@ const OccupancyChart = ({ buckets, isLoading = false }: iOccupancyChartProps) =>
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={chartData}
-              margin={{ top: 10, right: 10, left: 10, bottom: 20 }}
+              margin={{ top: 10, right: 20, left: 10, bottom: 20 }}
             >
               <defs>
                 <linearGradient id="occupancyGradient" x1="0" y1="0" x2="0" y2="1">
@@ -57,6 +57,7 @@ const OccupancyChart = ({ buckets, isLoading = false }: iOccupancyChartProps) =>
               <CartesianGrid strokeDasharray="5 5" stroke="#e5e7eb" />
               <XAxis
                 dataKey="time"
+                allowDuplicatedCategory={false}
                 tick={{ fontSize: 12, fill: "#5a6577" }}
                 tickLine={false}
                 axisLine={{ stroke: "#d1d5db" }}
@@ -95,6 +96,7 @@ const OccupancyChart = ({ buckets, isLoading = false }: iOccupancyChartProps) =>
                   x={latestTime}
                   stroke="#b91c1c"
                   strokeDasharray="4 4"
+                  ifOverflow="visible"
                   label={<LiveBadge />}
                 />
               )}
