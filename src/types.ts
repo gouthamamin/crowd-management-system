@@ -1,7 +1,7 @@
 import type { IconType } from "react-icons";
 
 export interface iRequestOptions {
-  url: string;
+  endPoint: string;
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
   headers?: Record<string, string>;

@@ -14,10 +14,10 @@ export const useApi = <T,>() => {
     setResponse(null);
   };
 
-  const apiRequest = async ({ url, method = "GET", body, headers = {} }: iRequestOptions): Promise<T | null> => {
+  const apiRequest = async ({ endPoint, method = "GET", body, headers = {} }: iRequestOptions): Promise<T | null> => {
     resetStates();
     try {
-      const fullUrl = url.startsWith("http") ? url : `${import.meta.env.VITE_API_BASE_URL}${url}`;
+      const url = import.meta.env.VITE_API_BASE_URL+ endPoint
       const options = {
         method,
         headers: {
@@ -27,7 +27,7 @@ export const useApi = <T,>() => {
         },
         body: body ? JSON.stringify(body) : undefined,
       };
-      const response = await fetch(fullUrl, options);
+      const response = await fetch(url, options);
       if (!response.ok) {
         throw new Error(`HTTP Error: ${response.status}`);
       }

@@ -60,13 +60,13 @@ const Overview = (props: iOverviewProps) => {
         yFootfallRes,
         yDwellRes,
       ] = await Promise.all([
-        apiRequest({ url: API_ENDPOINTS.OCCUPANCY, method: "POST", body }),
-        apiRequest({ url: API_ENDPOINTS.FOOTFALL, method: "POST", body }),
-        apiRequest({ url: API_ENDPOINTS.DWELL, method: "POST", body }),
-        apiRequest({ url: API_ENDPOINTS.DEMOGRAPHICS, method: "POST", body }),
-        apiRequest({ url: API_ENDPOINTS.OCCUPANCY, method: "POST", body: yesterdayBody }),
-        apiRequest({ url: API_ENDPOINTS.FOOTFALL, method: "POST", body: yesterdayBody }),
-        apiRequest({ url: API_ENDPOINTS.DWELL, method: "POST", body: yesterdayBody }),
+        apiRequest({ endPoint: API_ENDPOINTS.OCCUPANCY, method: "POST", body }),
+        apiRequest({ endPoint: API_ENDPOINTS.FOOTFALL, method: "POST", body }),
+        apiRequest({ endPoint: API_ENDPOINTS.DWELL, method: "POST", body }),
+        apiRequest({ endPoint: API_ENDPOINTS.DEMOGRAPHICS, method: "POST", body }),
+        apiRequest({ endPoint: API_ENDPOINTS.OCCUPANCY, method: "POST", body: yesterdayBody }),
+        apiRequest({ endPoint: API_ENDPOINTS.FOOTFALL, method: "POST", body: yesterdayBody }),
+        apiRequest({ endPoint: API_ENDPOINTS.DWELL, method: "POST", body: yesterdayBody }),
       ]);
 
       setOccupancy(occupancyRes as iOccupancyResponse | null);
@@ -116,7 +116,7 @@ const Overview = (props: iOverviewProps) => {
   }, [liveOccupancy, siteId]);
 
   const latestOccupancy = getLatestOccupancy(occupancy);
-  const currentOccupancy = liveOccupancy && liveOccupancy.siteId === siteId ? liveOccupancy.siteOccupancy: latestOccupancy;
+  const currentOccupancy = liveOccupancy && liveOccupancy.siteId === siteId ? liveOccupancy.siteOccupancy : latestOccupancy;
   const footfallCount = getFootfallCount(footfall);
   const avgDwellMinutes = dwell ? dwell.avgDwellMinutes : null;
 

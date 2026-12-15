@@ -20,7 +20,7 @@ const LoginForm = () => {
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = await apiRequest({
-      url: API_ENDPOINTS.LOGIN,
+      endPoint: API_ENDPOINTS.LOGIN,
       method: "POST",
       body: loginFormData
     });

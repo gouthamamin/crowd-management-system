@@ -26,7 +26,7 @@ const CrowdEntries = ({ siteId }: iCrowdEntriesProps) => {
       setIsLoading(true);
 
       const data = await apiRequest({
-        url: API_ENDPOINTS.ENTRY_EXIT,
+        endPoint: API_ENDPOINTS.ENTRY_EXIT,
         method: "POST",
         body: {
           siteId,
